@@ -15,6 +15,20 @@ const app = new App({
         }
     });
 
+    app.message(/meow/i, async ({ message, say }) => {
+        // If statement so it only responds to regular user messages
+        // Ignores edits, deletes, and bot loops
+        if (
+            message.subtype === undefined ||
+            message.subtype === "file_share" ||
+            message.subtype === "thread_broadcast"
+        ) {
+            if (message.channel === process.env.CHANNEL_ID) {
+                await say(`Aw meow to you too, <@${message.user}>! 🐾`);
+            }
+        }
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
