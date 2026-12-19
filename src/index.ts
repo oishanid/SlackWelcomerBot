@@ -40,7 +40,7 @@ const app = new App({
     })
 
     // Slash command
-    app.command("/meow", async ({ command, ack, respond }) => {
+    app.command("/meowboi", async ({ command, ack, respond }) => {
         await ack();
 
         const userText = command.text.trim();
